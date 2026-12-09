@@ -1,0 +1,29 @@
+# Render Blueprint — deploy gratis (free web service, Docker)
+#
+# Cara pakai:
+#   1. Push repo ini ke GitHub.
+#   2. Buka https://dashboard.render.com/blueprints → New Blueprint Instance
+#   3. Pilih repo, Render membaca file ini, lalu isi AGNES_API_KEY saat diminta.
+#
+# Catatan free tier Render: 512 MB RAM / 0.1 CPU, tidur setelah 15 menit idle
+# (~1 menit untuk bangun), filesystem hilang setiap restart. Cocok untuk demo
+# video pendek. Untuk pemakaian 24/7 gunakan Oracle Always Free (lihat
+# docs/DEPLOY_GRATIS_ID.md).
+
+services:
+  - type: web
+    name: agnes-video
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: AGNES_API_KEY
+        sync: false            # diisi manual di dashboard, tidak disimpan di repo
+      - key: PORT
+        value: 8765              # Render menyuntik $PORT; samakan agar health check pas
+      - key: AGNES_SWEEP_AGE_DAYS
+        value: "7"             # bersihkan artefak lama agar disk gratis tidak penuh

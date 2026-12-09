@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agnes Video Generator — Generator Video AI Gratis (Self-hosted)</title>
+<meta name="description" content="Generator video AI open-source (MIT) yang sepenuhnya gratis: text-to-video 4–12 detik 720P, cerita multi-shot dengan narasi dan subtitle otomatis. Self-host dengan satu API key gratis. Tanpa langganan, tanpa watermark, tanpa GPU.">
+<meta name="theme-color" content="#0b0b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agnes Video Generator — Generator Video AI Gratis">
+<meta property="og:description" content="Text-to-video & image-to-video 4–12 detik 720P, cerita multi-shot dengan narasi + subtitle otomatis. Open source, gratis, tanpa watermark.">
+<meta property="og:image" content="https://syaifuddinsholehts.github.io/vgsyaif.sf/assets/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/screenshot.png">
+<style>
+  :root{
+    --bg:#0b0b12; --bg2:#12121d; --card:#16161f; --line:#26263a;
+    --ink:#f2f2f7; --muted:#a3a3b8; --brand:#8a2be2; --brand2:#c084fc;
+    --ok:#34d399; --radius:16px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#faf9ff;--bg2:#f1effb;--card:#fff;--line:#e4e1f2;--ink:#16121f;--muted:#5c5870}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{
+    position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+    background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)
+  }
+  header .wrap{display:flex;align-items:center;gap:16px;height:62px}
+  .logo{font-weight:700;letter-spacing:-.02em}
+  .logo span{color:var(--brand2)}
+  nav{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--ink);text-decoration:none}
+  .hero{padding:72px 0 40px;background:
+    radial-gradient(900px 400px at 15% -10%, rgba(138,43,226,.28), transparent 60%),
+    radial-gradient(700px 350px at 90% 0%, rgba(52,211,153,.16), transparent 60%)}
+  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  @media (max-width:860px){.hero .grid{grid-template-columns:1fr}.hero{padding:48px 0 24px}}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand2),var(--ok));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:56ch}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .badge{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;transition:.18s}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),#5b21b6);color:#fff;box-shadow:0 10px 30px -12px rgba(138,43,226,.9)}
+  .btn.primary:hover{transform:translateY(-1px);text-decoration:none}
+  .btn.ghost{border-color:var(--line);color:var(--ink);background:var(--card)}
+  .btn.ghost:hover{border-color:var(--brand2);text-decoration:none}
+  .shot{border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);background:var(--card)}
+  .shot img{display:block;width:100%;height:auto}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 32px;max-width:70ch}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 22%,transparent);margin-bottom:14px;font-size:17px}
+  .steps{counter-reset:s;display:grid;gap:14px}
+  .step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .step::before{counter-increment:s;content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--brand);color:#fff}
+  .step h3{margin:0 0 6px;font-size:15.5px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg2)}
+  tr:last-child td{border-bottom:none}
+  .yes{color:var(--ok);font-weight:600}
+  .no{color:#f87171}
+  footer{padding:44px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .note{font-size:13.5px;color:var(--muted)}
+  .pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">🎬 Agnes Video <span>Generator</span></div>
+    <nav>
+      <a href="#fitur">Fitur</a>
+      <a href="#deploy">Deploy Gratis</a>
+      <a href="#mulai">Mulai</a>
+      <a href="https://github.com/syaifuddinsholehts/vgsyaif.sf">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="badges">
+        <span class="badge">MIT License</span>
+        <span class="badge">Tanpa watermark</span>
+        <span class="badge">Tanpa GPU</span>
+        <span class="badge">22 bahasa</span>
+      </div>
+      <h1>Generator video AI <em>gratis</em>, dijalankan sendiri.</h1>
+      <p class="lead">
+        Ubah teks atau gambar menjadi video <strong>4–12 detik, 720P</strong>, atau susun
+        <strong>cerita multi-shot</strong> lengkap dengan narasi TTS dan subtitle otomatis.
+        Semua komputasi AI di cloud — hanya butuh satu API key gratis, tanpa langganan dan tanpa kredit.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#deploy">🚀 Cara deploy gratis</a>
+        <a class="btn ghost" href="https://github.com/syaifuddinsholehts/vgsyaif.sf">Lihat source code</a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="assets/screenshot.png" alt="Tampilan antarmuka Agnes Video Generator" width="1440" height="915">
+    </div>
+  </div>
+</div>
+
+<section id="fitur">
+  <div class="wrap">
+    <h2>Kenapa Agnes Video Generator?</h2>
+    <p class="sub">Dibangun di atas model gratis Agnes AI: tanpa biaya per video, tanpa watermark, dan tanpa hardware mahal.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">✍️</div><h3>Text &amp; Image to Video</h3><p>Hasilkan klip 4–12 detik 720P dari prompt teks atau dari gambar referensi (hingga 8 gambar, frame awal/akhir).</p></div>
+      <div class="card"><div class="ico">🎞️</div><h3>Cerita Multi-shot</h3><p>Otomatis menulis skenario 1–30 shot, memberi narasi suara gratis, lalu menyusun subtitle per kata.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>Enam Tipe Tugas</h3><p>Klip tunggal, cerita multi-shot, video naskah, digital anchor, video puisi, dan gambar sederhana.</p></div>
+      <div class="card"><div class="ico">💾</div><h3>Checkpoint &amp; Resume</h3><p>Mode manual: berhenti di checkpoint, edit hasil, lalu lanjutkan tanpa mengulang dari awal.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>UI 22 Bahasa</h3><p>Antarmuka web multibahasa termasuk Bahasa Indonesia, dengan backend i18n untuk pesan error.</p></div>
+      <div class="card"><div class="ico">🔓</div><h3>Open Source (MIT)</h3><p>Bisa di-host sendiri, diaudit, dan dimodifikasi. Tidak ada kunci vendor atau biaya tersembunyi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="wrap">
+    <h2>Di mana bisa dijalankan gratis?</h2>
+    <p class="sub">Aplikasi ini butuh backend Python + ffmpeg, jadi GitHub Pages (statis) tidak bisa menjalankannya. Ini pilihan gratis per 2026:</p>
+    <table>
+      <thead><tr><th>Platform</th><th>Gratis</th><th>Cocok untuk</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PC sendiri + Cloudflare Tunnel</strong></td><td class="yes">Ya, penuh</td><td>Pemakaian pribadi</td><td>Perlu PC menyala; dapat URL HTTPS gratis</td></tr>
+        <tr><td><strong>Oracle Cloud Always Free</strong></td><td class="yes">Ya, permanen</td><td>Online 24/7</td><td>2 OCPU / 12 GB RAM ARM, 200 GB disk; verifikasi kartu</td></tr>
+        <tr><td><strong>Render</strong></td><td class="yes">Ya</td><td>Demo cepat</td><td>512 MB RAM, tidur setelah 15 menit idle</td></tr>
+        <tr><td><strong>Railway</strong></td><td>Trial $5 / 30 hari</td><td>Uji coba</td><td>Setelah kredit habis service berhenti</td></tr>
+        <tr><td><strong>Koyeb · Fly.io · HF Docker Spaces</strong></td><td class="no">Tidak lagi</td><td>—</td><td>Wajib paket berbayar (2026)</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:16px">Panduan lengkap: <a href="https://github.com/syaifuddinsholehts/vgsyaif.sf/blob/master/docs/DEPLOY_GRATIS_ID.md">docs/DEPLOY_GRATIS_ID.md</a></p>
+  </div>
+</section>
+
+<section id="mulai">
+  <div class="wrap">
+    <h2>Mulai dalam 3 langkah</h2>
+    <p class="sub">Butuh Python 3.10+ dan ffmpeg (sudah dibundel pada Docker/npm).</p>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>Clone &amp; siapkan</h3>
+          <p>Ambil source, lalu salin template konfigurasi.</p>
+          <pre><code>git clone https://github.com/syaifuddinsholehts/vgsyaif.sf.git
+cd vgsyaif.sf
+cp .env.example .env   # isi AGNES_API_KEY</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Jalankan</h3>
+          <p>Pilih salah satu: Python langsung, atau Docker.</p>
+          <pre><code># A) Python
+pip install -r requirements.txt &amp;&amp; python server.py
+
+# B) Docker (image multi-arch, sudah termasuk ffmpeg)
+docker run -d -p 8765:8765 -e AGNES_API_KEY=ISI_KEY \
+  ghcr.io/lcy362/free-short-video:8.2.2</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Buka &amp; buat video</h3>
+          <p>Buka <code>http://localhost:8765</code>, tulis prompt, ekspor video. Selesai!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Agnes Video Generator</strong> · MIT · <span class="pill">Open source</span><br>
+      Proyek asli oleh <a href="https://github.com/lcy362/agnes-video-generator">lcy362</a>.
+    </div>
+    <div style="text-align:right">
+      <a href="https://github.com/syaifuddinsholehts/vgsyaif.sf">Repository</a> ·
+      <a href="https://github.com/syaifuddinsholehts/vgsyaif.sf/blob/master/docs/DEPLOY_GRATIS_ID.md">Panduan Deploy</a> ·
+      <a href="https://github.com/lcy362/agnes-video-generator#readme">Dokumentasi Asli</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
