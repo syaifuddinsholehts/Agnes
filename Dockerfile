@@ -42,11 +42,14 @@ RUN if [ -n "$PIP_INDEX_URL" ]; then \
 # 拷贝应用代码（resource/fonts 含 CJK 字体，必须随镜像）
 COPY . .
 
+# 云平台（Render / Railway / Cloud Run 等）会注入 $PORT，需让容器监听该端口。
+# 默认仍为 8765，本地 docker run 行为不变。
+ENV PORT=8765
 EXPOSE 8765
 
 # 3.2：容器健康检查（python urllib 探活 /api/health，避免依赖 apt curl）
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8765/api/health', timeout=3).status==200 else 1)"
+  CMD python -c "import os,urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:'+os.environ.get('PORT','8765')+'/api/health', timeout=3).status==200 else 1)"
 
 # 声明持久化卷：即使不加 -v 直接 docker run，以下两个目录也会落到 Docker 管理的卷里，
 # 同一容器 stop/start 时数据保留；可用 `docker cp 容器名:/app/.working_dir ./out` 导出。
